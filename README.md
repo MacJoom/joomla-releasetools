@@ -52,7 +52,7 @@ Real files in `web/` with the same name as a script are left alone and reported 
 
 `globals.sh` only holds the release settings. `lib.sh` (sourced by every script) loads it, derives the values below and prints them, so check them before you continue. Edit `globals.sh` at the start of each release.
 
-To use another config file, set `GLOBALS`, for example `GLOBALS=globals-4.4.13.sh ./pushtag.sh`.
+To use another config file, set `GLOBALS`, for example `GLOBALS=globals-5.4.12.sh ./pushtag.sh`.
 
 | Variable | Meaning | Example |
 |---|---|---|
@@ -83,7 +83,7 @@ Derived values:
 | `branch` (legacy release-branch flow only) | `6.2.1-stable` | `6.2.1-RC` |
 | `upmergeBranch` (default) | the previous minor, `6.1-dev`; `X.0` uses `(X-1).4-dev` | |
 
-`globals-4.4.13.sh`, `globals4.4.3.sh`, `globals4.4.3rc1.sh` and `globals5-1-0.sh` are snapshots from earlier releases. Load one with `GLOBALS=…`, or with the second argument of `updateserver.sh`.
+To prepare a release of another branch (for example 5.4 next to 6.2), copy `globals.sh` to `globals-<version>.sh` and load it with `GLOBALS=…`, or with the second argument of `updateserver.sh`. Keep such copies out of the repository.
 
 ---
 
@@ -166,7 +166,7 @@ The release is made **directly on the `X.Y-dev` branch**. No release branch is c
 Prepares the changes to the update-server XML in a clone of **your fork** of `update.joomla.org` (`git@github.com:<forkowner>/update.joomla.org.git`).
 
 - `<clone>`: `true` deletes the directory and clones it again, `false` reuses the existing `update.joomla.org/`.
-- `[globals-suffix]`: loads `globals<suffix>.sh` instead of `globals.sh`, for example `-4.4.13` for `globals-4.4.13.sh`.
+- `[globals-suffix]`: loads `globals<suffix>.sh` instead of `globals.sh`, for example `-5.4.12` for `globals-5.4.12.sh`.
 
 What it changes:
 - `www/core/list.xml`, `sts/list_sts.xml`, `sts/extension_sts.xml`, `j4/default.xml`, `j4/next.xml`: the `<infourl>` title and URL, the `X-Y-Z` dash pattern and the `X.Y.Z` dot pattern. For `.0` releases it also changes `<name>` and `<description>`, and it needs `oldmajversion`/`oldminversion`/`oldpatchversion`.
