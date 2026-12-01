@@ -103,6 +103,7 @@ The release is made **directly on the `X.Y-dev` branch**. No release branch is c
       ▼
  updateserver.sh true        → prepare the update.joomla.org PR
  github-text.sh              → generate the GitHub release notes
+ checktransfer.sh            → verify the transferred packages and checksums
       │
       ▼   at release time
  pushtag.sh                  → push the signed tag, then create the GitHub release and upload packages
@@ -158,6 +159,7 @@ The release is made **directly on the `X.Y-dev` branch**. No release branch is c
 | `reverttodevandpush.sh` ⬆ | `bump.php -v $next-dev -d $revdate`, `git add .`, `git commit -s -m "Reset to dev"`, `git push`. |
 | `finalpush.sh` ⬆ | Shows the status and branch, then a plain `git push`. Use it if the reset-to-dev push was skipped. |
 | `github-text.sh` | Runs `php github-text.php --tag --previous-tag --release-page` in `joomla-github-text/`, writing `github_release.txt`. |
+| `checktransfer.sh [dir]` | Read-only. Checks the packages in `transfer/packages` (or `<dir>/packages`) against `checksums.txt` (sha256/384/512), `checksums_update.txt` (the `Update_Package.zip`) and the download links and SHA-256 values in `github_release.txt`. Also checks that every package has the `$version` in its name and is listed. Exits 1 on any mismatch. |
 
 ### Update server: `updateserver.sh <clone> [globals-suffix]`
 
